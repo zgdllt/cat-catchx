@@ -4,6 +4,22 @@
 
 猫抓(cat-catch) 资源嗅探扩展，能够帮你筛选列出当前页面的资源。
 
+## Codex 视频获取
+
+仓库内的 [cat-catch Skill](.agents/skills/cat-catch/SKILL.md) 只负责从网页获取获授权的视频，后续处理由调用方决定。可直接告诉 Codex：「用 $cat-catch 下载这个网页的视频，返回本地文件路径。」跨项目使用时，将该 Skill 目录软链接到 `~/.agents/skills/cat-catch`，保留源码仓库。
+
+```bash
+node tools/cat-catch.js doctor
+node tools/cat-catch.js download "$URL"
+node tools/cat-catch.js scan "$URL"    # 只列出候选
+node tools/cat-catch.js download "$URL" --pick "$ID" --out ./recording
+```
+
+- 需要 Node.js 18+、FFmpeg 和 ffprobe。访问网页还需要支持加载解压扩展的 Chrome（可用 `CHROME` 指定路径）。默认启动独立临时浏览器；交互播放可加 `--headed --wait 30`。不会复用现有浏览器的登录状态。
+- 直链下载使用浏览器，公开 HLS、DASH 和 B 站普通视频另需 `yt-dlp`，可预先运行 `uvx yt-dlp --version` 缓存。B 站保留分 P 参数，通常不需要 `--pick`。终端代理失效时可用 `--no-proxy` 仅对本次 yt-dlp 禁用代理。已识别的加密或直播内容不支持下载。
+- 命令输出 JSON，失败返回非零退出码。出现 `SELECTION` 时从 `candidates` 里按 `id` 选择，分离的音轨可加 `--audio ID`。省略 `--out` 时创建 `.cat-catch/run-*`，不会覆盖旧目录。
+- `download` 成功后提供本地视频 `file` 和清单 `manifest` 的绝对路径。`media` 包含大小、时长、分辨率及音视频编码；`media.audio` 为 `null` 表示未检测到音轨。
+
 # 📖安装地址
 
 ## 🐴Chrome
