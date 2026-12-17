@@ -5,3 +5,4 @@ dist/
 *.zip
 *.pem
 /.workbuddy/memory
+.cat-catch/

@@ -1,9 +1,9 @@
 // 代码检查: 只开能查出真问题的规则 (写反的判断 / 重复的键 / 永远不成立的比较 之类) 不管代码风格
 // 运行: npx eslint@10 .   文件名用 .mjs 是因为 justfile 打包时会复制根目录的 *.js
 export default [
-    { ignores: ["js/lib/**", "lib/**", "build/**", "dist/**", "tools/**", "worker/**"] },
+    { ignores: ["js/lib/**", "lib/**", "build/**", "dist/**", "tools/sync-locales.js", "worker/**"] },
     {
-        files: ["js/**/*.js", "catch-script/**/*.js", "tests/**/*.js"],
+        files: ["js/**/*.js", "catch-script/**/*.js", "tests/**/*.js", "tools/agent/*.js", "tools/cat-catch.js", ".agents/skills/cat-catch/scripts/*.js"],
         languageOptions: { ecmaVersion: "latest", sourceType: "script" },
         linterOptions: { reportUnusedDisableDirectives: "off" },
         rules: {

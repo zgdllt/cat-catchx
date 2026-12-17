@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cat Catch X · 给 Codex 的视频获取工具</title>
+  <meta name="description" content="一句话安装 Cat Catch X。让 Codex 在独立 Chrome 中找到网页视频，合并音视频轨，返回本地文件。">
+  <link rel="icon" href="./icon.png">
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0; color:#281827; background:#fffdf7; font:16px/1.7 "PingFang SC","Microsoft YaHei",sans-serif }
+    .wrap { width:min(1080px,90%); margin:auto }
+    header { background:#ffe151; border-bottom:2px solid }
+    nav,footer,.row { display:flex; align-items:center; gap:24px }
+    nav { padding:20px 0; border-bottom:1px solid #28182755 }
+    nav strong, footer span { margin-right:auto }
+    a { color:inherit; text-underline-offset:5px; font-weight:600 }
+    a:hover { color:#820342 }
+    h1 { margin:0; font:1000 132px/.98 "Arial Black","Helvetica Neue",sans-serif }
+    h1 span { color:#8c0449 }
+    .brand { display:flex; gap:26px; align-items:center; padding-top:60px }
+    .brand img { width:128px; height:auto; transform:rotate(-8deg) }
+    .lead { font-size:23px; margin:20px 0 44px; font-weight:600 }
+    .row { padding:20px 24px; justify-content:space-between; border:2px solid; border-radius:8px; background:#fffdf7; box-shadow:5px 5px #281827 }
+    #prompt { margin:0; overflow-wrap:anywhere; font-size:17px; user-select:all }
+    button { flex:none; display:flex; align-items:center; justify-content:center; gap:9px; padding:14px 0; width:164px; background:#291727; color:white; border:0; border-radius:5px; font:inherit; font-weight:600; cursor:pointer }
+    button:hover { background:#850540 }
+    button img { filter:invert(1); width:19px }
+    #status { min-height:64px; padding:12px 0; font-size:14px }
+    h2 { font-size:28px; margin:0 0 18px }
+    section { padding:46px 0 }
+    code { font-family:ui-monospace,monospace; color:#870942; overflow-wrap:anywhere }
+    .example { border-left:4px solid #ecbb00; padding-left:18px; font-size:19px }
+    dl { display:grid; grid-template-columns:repeat(3,1fr); gap:36px; margin:36px 0 0 }
+    dt { border-top:1px solid; padding-top:16px; font-size:18px; font-weight:bold }
+    dd { margin:6px 0 0; color:#554c53 }
+    footer { padding:20px 0 36px; border-top:1px solid; font-size:14px; flex-wrap:wrap }
+    @media(max-width:1160px) { h1 { font-size:100px } .brand img { width:98px } }
+    @media(max-width:920px) { h1 { font-size:78px } .brand img { width:80px } }
+    @media(max-width:740px) {
+      nav,footer { gap:14px; font-size:14px }
+      h1 { font-size:54px }
+      .brand { gap:12px; padding-top:36px }
+      .brand img { width:64px }
+      .lead { font-size:18px; margin:16px 0 28px }
+      .row { flex-direction:column; padding:16px; gap:16px }
+      #prompt { font-size:16px }
+      button { width:100% }
+      dl { grid-template-columns:1fr; gap:18px }
+      section { padding:30px 0 }
+      h2 { font-size:22px }
+    }
+    @media(max-width:490px) { h1 { font-size:42px } .brand img { width:52px } }
+    @media(max-width:385px) { h1 { font-size:35px } .brand img { width:42px } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <strong>猫抓 X / Codex Skill</strong>
+        <a href="https://github.com/zgdllt/cat-catchx#安装约定">安装文档</a>
+        <a href="https://github.com/zgdllt/cat-catchx">GitHub ↗</a>
+      </nav>
+      <div class="brand"><h1>Cat Catch <span>X</span></h1><img src="./icon.png" alt="" width="128" height="128"></div>
+      <p class="lead">给 Codex 一个链接，拿到本地视频。</p>
+      <h2>把这句话发给 Codex 即可安装</h2>
+      <div class="row">
+        <p id="prompt">请克隆 https://github.com/zgdllt/cat-catchx 并保留完整仓库，按 README 将 cat-catch 安装为用户级 Codex Skill，补齐依赖并运行 doctor 验证。</p>
+        <button type="button" id="copy"><img src="./copy.svg" alt="">复制提示词</button>
+      </div>
+      <div id="status" role="status"></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section>
+      <h2>安装后，新开对话试试</h2>
+      <p class="example">用 <code>$cat-catch</code> 下载这个视频并返回本地路径：<code>&lt;网页链接&gt;</code></p>
+      <dl>
+        <div><dt><code>doctor</code> · 检查环境</dt><dd>确认 Node.js、Chrome、FFmpeg、ffprobe 和 yt-dlp 可用。</dd></div>
+        <div><dt><code>scan</code> · 找到视频</dt><dd>在独立 Chrome 中列出候选资源，支持按分辨率、时长和标签选片。</dd></div>
+        <div><dt><code>download</code> · 保存文件</dt><dd>下载视频，按需合并音视频轨，返回本地路径和 <code>manifest.json</code>。</dd></div>
+      </dl>
+    </section>
+    <footer>
+      <span>仅下载有权保存的视频。基于 <a href="https://github.com/xifangczy/cat-catch">猫抓</a> 的独立分叉。</span>
+      <a href="https://github.com/zgdllt/cat-catchx/blob/master/LICENSE">GPL-3.0</a>
+      <a href="./lucide-license.txt">Lucide</a>
+    </footer>
+  </main>
+  <script>
+    const promptText = document.querySelector('#prompt');
+    document.querySelector('#copy').addEventListener('click', async () => {
+      const status = document.querySelector('#status');
+      try {
+        await navigator.clipboard.writeText(promptText.textContent);
+        status.textContent = '已复制，粘贴到 Codex 对话中即可。';
+      } catch {
+        window.getSelection().selectAllChildren(promptText);
+        status.textContent = '未能访问剪贴板，请手动复制选中的提示词。';
+      }
+    });
+  </script>
+</body>
+</html>
