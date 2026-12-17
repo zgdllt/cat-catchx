@@ -1,12 +1,29 @@
-<p align="center"> [中文] | [<a href="README_en.md">English</a>] | [<a href="README_es.md">Español</a>] | [<a href="README_ru.md">Русский</a>]</p>
+# Cat Catch X · Codex 视频获取
 
-# 📑简介
+[项目主页](https://zgdllt.github.io/cat-catchx/) · [Skill 说明](.agents/skills/cat-catch/SKILL.md) · 基于 [猫抓](https://github.com/xifangczy/cat-catch) 的独立分叉
 
-猫抓(cat-catch) 资源嗅探扩展，能够帮你筛选列出当前页面的资源。
+将网页视频下载为本地文件，交付路径和媒体信息。后续如何使用视频由智能体决定。
 
-## Codex 视频获取
+## 一句话安装
 
-仓库内的 [cat-catch Skill](.agents/skills/cat-catch/SKILL.md) 只负责从网页获取获授权的视频，后续处理由调用方决定。可直接告诉 Codex：「用 $cat-catch 下载这个网页的视频，返回本地文件路径。」跨项目使用时，将该 Skill 目录软链接到 `~/.agents/skills/cat-catch`，保留源码仓库。
+把下面这句话发给 Codex：
+
+```text
+请克隆 https://github.com/zgdllt/cat-catchx 并保留完整仓库，按 README 将 cat-catch 安装为用户级 Codex Skill，补齐依赖并运行 doctor 验证。
+```
+
+安装后新开对话，试试：`用 $cat-catch 下载这个视频并返回本地路径：<网页链接>`。
+
+### 安装约定
+
+1. 将完整仓库克隆到用户目录下的持久位置，例如 `~/.local/share/cat-catchx`。已有同源仓库可复用，不覆盖其他目录或未提交的改动。
+2. 创建 `~/.agents/skills/`，将仓库中的 `.agents/skills/cat-catch` 以**绝对路径**链接为 `~/.agents/skills/cat-catch`（Windows 可用目录联接）。已有正确链接时跳过，遇到其他同名内容先询问。不要只复制 Skill 子目录，它依赖仓库里的 `tools/` 和浏览器扩展。
+3. 检查并补齐 Node.js 18+、Chrome、FFmpeg（含 ffprobe）和 yt-dlp。无需模型密钥，不修改 Codex 的供应商或认证。若无法安装某个依赖，明确报告缺项。
+4. 在仓库外运行 `node ~/.agents/skills/cat-catch/scripts/cat-catch.js doctor`。确认 `chrome` 和 `streamDownloader` 非空、`ffmpeg` 和 `ffprobe` 都为 `true`，不能只看 `ok`。
+
+## 命令行
+
+在仓库根目录运行。只下载你有权保存的视频。
 
 ```bash
 node tools/cat-catch.js doctor
@@ -20,7 +37,11 @@ node tools/cat-catch.js download "$URL" --pick "$ID" --out ./recording
 - 命令输出 JSON，失败返回非零退出码。出现 `SELECTION` 时从 `candidates` 里按 `id` 选择，分离的音轨可加 `--audio ID`。省略 `--out` 时创建 `.cat-catch/run-*`，不会覆盖旧目录。
 - `download` 成功后提供本地视频 `file` 和清单 `manifest` 的绝对路径。`media` 包含大小、时长、分辨率及音视频编码；`media.audio` 为 `null` 表示未检测到音轨。
 
-# 📖安装地址
+# 原版猫抓浏览器扩展
+
+以下商店链接和其他语言文档对应上游扩展，不包含本分叉的 Codex Skill。
+
+<p>[中文] | [<a href="README_en.md">English</a>] | [<a href="README_es.md">Español</a>] | [<a href="README_ru.md">Русский</a>]</p>
 
 ## 🐴Chrome
 
